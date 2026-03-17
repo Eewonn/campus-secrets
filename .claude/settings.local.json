@@ -13,7 +13,12 @@
       "WebSearch",
       "WebFetch(domain:stitch.withgoogle.com)",
       "WebFetch(domain:skills.sh)",
-      "Skill(update-config)"
+      "Skill(update-config)",
+      "mcp__supabase__list_projects",
+      "WebFetch(domain:overpass-api.de)",
+      "WebFetch(domain:www.unirank.org)",
+      "mcp__supabase__execute_sql",
+      "Read(//tmp/**)"
     ]
   }
 }

@@ -222,7 +222,6 @@ export default function CampusFeedClient({ campus }: { campus: Campus }) {
             {/* Header */}
             <div className="flex items-center justify-between px-5 py-4 border-b border-white/6">
               <div className="flex items-center gap-2.5">
-                <span className="text-lg leading-none">🔥</span>
                 <span className="text-sm font-semibold text-white">New Secret</span>
               </div>
               <button

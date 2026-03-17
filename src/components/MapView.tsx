@@ -37,14 +37,17 @@ export default function MapView({ campuses }: Props) {
     <Map
       center={[12.5, 122.5]}
       zoom={6}
-      minZoom={4}
-      maxZoom={18}
+      minZoom={5}
+      maxZoom={22}
+      maxBounds={[[4.5, 114.0], [21.5, 128.0]]}
+      maxBoundsViscosity={1.0}
       className="w-full h-full rounded-none"
     >
       <MapTileLayer
-        darkUrl="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-        url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
-        detectRetina
+        darkUrl="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png"
+        url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}@2x.png"
+        maxNativeZoom={19}
+        maxZoom={22}
       />
       <MapZoomControl position="topright" />
 
@@ -64,11 +67,8 @@ export default function MapView({ campuses }: Props) {
           >
             <MapPopup className="w-52 p-0 overflow-hidden">
               <div className="p-4">
-                <p className="font-semibold text-sm leading-tight mb-0.5">
+                <p className="font-semibold text-sm leading-snug mb-3">
                   {campus.name}
-                </p>
-                <p className="text-xs text-muted-foreground mb-3">
-                  {campus.city} · {campus.region}
                 </p>
                 <Link
                   href={`/campus/${campus.slug}`}

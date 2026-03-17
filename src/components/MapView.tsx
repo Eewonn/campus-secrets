@@ -1,81 +1,86 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import L from "leaflet";
-import "leaflet/dist/leaflet.css";
+import {
+  Map,
+  MapMarker,
+  MapMarkerClusterGroup,
+  MapPopup,
+  MapTileLayer,
+  MapZoomControl,
+} from "@/components/ui/map";
 import type { Campus } from "@/types";
+import Link from "next/link";
 
 interface Props {
   campuses: Campus[];
 }
 
+function GlowDot() {
+  return (
+    <div className="campus-dot">
+      <div className="campus-dot-ring" />
+      <div className="campus-dot-core" />
+    </div>
+  );
+}
+
+function ClusterIcon(count: number) {
+  return (
+    <div className="campus-cluster-inner">
+      {count}
+    </div>
+  );
+}
+
 export default function MapView({ campuses }: Props) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const mapRef = useRef<L.Map | null>(null);
+  return (
+    <Map
+      center={[12.5, 122.5]}
+      zoom={6}
+      minZoom={4}
+      maxZoom={18}
+      className="w-full h-full rounded-none"
+    >
+      <MapTileLayer
+        darkUrl="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+        url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
+        detectRetina
+      />
+      <MapZoomControl position="topright" />
 
-  useEffect(() => {
-    if (!containerRef.current || mapRef.current) return;
-
-    const map = L.map(containerRef.current, {
-      center: [12.5, 122.5],
-      zoom: 6,
-      minZoom: 4,
-      maxZoom: 18,
-      zoomControl: false,
-    });
-
-    mapRef.current = map;
-
-    // CartoDB Dark Matter — matches the Bulong aesthetic
-    L.tileLayer(
-      "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
-      {
-        attribution:
-          '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>',
-        subdomains: "abcd",
-        maxZoom: 20,
-      }
-    ).addTo(map);
-
-    L.control.zoom({ position: "bottomright" }).addTo(map);
-
-    const glowIcon = L.divIcon({
-      className: "campus-marker",
-      html: `<div class="campus-dot">
-               <div class="campus-dot-ring"></div>
-               <div class="campus-dot-core"></div>
-             </div>`,
-      iconSize: [14, 14],
-      iconAnchor: [7, 7],
-      popupAnchor: [0, -10],
-    });
-
-    campuses.forEach((campus) => {
-      const marker = L.marker([campus.latitude, campus.longitude], {
-        icon: glowIcon,
-        title: campus.name,
-      });
-
-      marker.bindPopup(
-        `<div style="font-family:system-ui,sans-serif;padding:2px 0;min-width:180px">
-          <p style="margin:0 0 3px;font-weight:700;font-size:13px;color:#e6edf3;line-height:1.3">${campus.name}</p>
-          <p style="margin:0 0 10px;font-size:11px;color:#8b949e">${campus.city} · ${campus.region}</p>
-          <a href="/campus/${campus.slug}"
-            style="display:block;text-align:center;background:#22d3ee;color:#0d1117;padding:7px 0;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;letter-spacing:0.01em">
-            View Secrets →
-          </a>
-        </div>`,
-        { maxWidth: 240, closeButton: false }
-      );
-
-      marker.addTo(map);
-    });
-
-    return () => {
-      map.remove();
-      mapRef.current = null;
-    };
-  }, [campuses]);
-
-  return <div ref={containerRef} style={{ width: "100%", height: "100%" }} />;
+      <MapMarkerClusterGroup
+        icon={ClusterIcon}
+        maxClusterRadius={50}
+        disableClusteringAtZoom={10}
+        animate={false}
+      >
+        {campuses.map((campus) => (
+          <MapMarker
+            key={campus.id}
+            position={[campus.latitude, campus.longitude]}
+            icon={<GlowDot />}
+            iconAnchor={[5, 5]}
+            popupAnchor={[0, -10]}
+          >
+            <MapPopup className="w-52 p-0 overflow-hidden">
+              <div className="p-4">
+                <p className="font-semibold text-sm leading-tight mb-0.5">
+                  {campus.name}
+                </p>
+                <p className="text-xs text-muted-foreground mb-3">
+                  {campus.city} · {campus.region}
+                </p>
+                <Link
+                  href={`/campus/${campus.slug}`}
+                  className="block text-center text-xs font-semibold py-2 px-3 rounded-md bg-[#FF2D55] text-white hover:bg-[#ff1a47] transition-colors"
+                >
+                  View Secrets →
+                </Link>
+              </div>
+            </MapPopup>
+          </MapMarker>
+        ))}
+      </MapMarkerClusterGroup>
+    </Map>
+  );
 }

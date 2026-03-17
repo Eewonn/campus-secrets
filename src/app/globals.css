@@ -10,79 +10,104 @@ body {
 
 /* ── Leaflet overrides ── */
 .leaflet-container {
-  background: #0d1117;
+  background: #0a0a0f;
 }
 
 .leaflet-control-attribution {
-  background: rgba(0, 0, 0, 0.5) !important;
-  color: #555 !important;
+  background: rgba(0, 0, 0, 0.4) !important;
+  color: #444 !important;
   font-size: 9px !important;
 }
 
 .leaflet-control-attribution a {
-  color: #666 !important;
+  color: #555 !important;
 }
 
 .leaflet-control-zoom a {
-  background: #1e2633 !important;
-  color: #cdd9e5 !important;
-  border-color: #30363d !important;
+  background: #18181d !important;
+  color: #999 !important;
+  border-color: rgba(255,255,255,0.08) !important;
 }
 
 .leaflet-control-zoom a:hover {
-  background: #2d3748 !important;
+  background: #1e1e24 !important;
+  color: #ccc !important;
 }
 
 .leaflet-popup-content-wrapper {
-  background: #1e2633;
-  color: #e6edf3;
-  border-radius: 12px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
-  border: 1px solid #30363d;
+  background: #18181d;
+  color: #f0f0f0;
+  border-radius: 14px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(255,255,255,0.07);
 }
 
 .leaflet-popup-tip {
-  background: #1e2633;
+  background: #18181d;
 }
 
 .leaflet-popup-close-button {
-  color: #8b949e !important;
+  color: #666 !important;
 }
 
 /* ── Glowing campus marker ── */
 .campus-marker {
   background: transparent !important;
   border: none !important;
+  overflow: visible !important;
 }
 
 .campus-dot {
   position: relative;
-  width: 14px;
-  height: 14px;
+  width: 10px;
+  height: 10px;
 }
 
 .campus-dot-core {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: #22d3ee;
+  background: #FF2D55;
   box-shadow:
-    0 0 6px 2px rgba(34, 211, 238, 0.7),
-    0 0 12px 4px rgba(34, 211, 238, 0.3);
+    0 0 4px 1px rgba(255, 45, 85, 0.8),
+    0 0 8px 2px rgba(255, 45, 85, 0.4);
 }
 
 .campus-dot-ring {
   position: absolute;
-  inset: -5px;
+  inset: -4px;
   border-radius: 50%;
-  border: 1.5px solid rgba(34, 211, 238, 0.4);
-  animation: ping 2.5s ease-out infinite;
+  border: 1px solid rgba(255, 45, 85, 0.5);
+  animation: campus-ping 2.8s ease-out infinite;
 }
 
-@keyframes ping {
-  0%   { transform: scale(1);   opacity: 0.6; }
-  70%  { transform: scale(1.8); opacity: 0; }
-  100% { transform: scale(1.8); opacity: 0; }
+@keyframes campus-ping {
+  0%   { transform: scale(1);   opacity: 0.7; }
+  70%  { transform: scale(2.2); opacity: 0; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+/* ── Cluster marker ── */
+.campus-cluster {
+  background: transparent !important;
+  border: none !important;
+  overflow: visible !important;
+}
+
+.campus-cluster-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 45, 85, 0.15);
+  border: 1.5px solid rgba(255, 45, 85, 0.5);
+  box-shadow: 0 0 12px rgba(255, 45, 85, 0.3);
+  color: #FF2D55;
+  font-size: 11px;
+  font-weight: 700;
+  font-family: system-ui, sans-serif;
 }
 
 :root {
@@ -205,5 +230,53 @@ body {
   }
   html {
     @apply font-sans;
+  }
+  .leaflet-container {
+    @apply !bg-card !font-[inherit];
+  }
+  .leaflet-container a {
+    @apply !text-inherit;
+  }
+  .leaflet-div-icon {
+    @apply !bg-transparent !border-none;
+  }
+  .leaflet-popup-content-wrapper, .leaflet-popup-content, .leaflet-popup-content p {
+    @apply ![all:unset];
+  }
+  .leaflet-popup {
+    @apply !animate-none;
+  }
+  .leaflet-popup-close-button {
+    @apply ring-offset-background focus:ring-ring bg-secondary rounded-xs opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:outline-hidden;
+  }
+  .leaflet-tooltip, .leaflet-draw-tooltip {
+    @apply !bg-foreground !text-background !animate-none !rounded-md !border-none !p-0 !px-3 !py-1.5 !shadow-none;
+  }
+  .leaflet-draw-tooltip:before {
+    @apply bg-foreground !top-1/2 !right-0.5 size-2.5 translate-x-1/2 -translate-y-1/2 rotate-45 rounded-[2px] !border-none;
+  }
+  .leaflet-error-draw-tooltip {
+    @apply !bg-destructive !text-white;
+  }
+  .leaflet-error-draw-tooltip:before {
+    @apply bg-destructive;
+  }
+  .leaflet-draw-tooltip-subtext {
+    @apply !text-background;
+  }
+  .leaflet-popup-tip-container, .leaflet-tooltip-top:before, .leaflet-tooltip-bottom:before, .leaflet-tooltip-left:before, .leaflet-tooltip-right:before {
+    @apply hidden;
+  }
+  .leaflet-control-attribution {
+    @apply !bg-muted rounded-md !px-[4px] !py-[2px] text-[10px] !leading-none !text-inherit;
+  }
+  .leaflet-draw-guide-dash {
+    @apply rounded-full;
+  }
+  .leaflet-edit-marker-selected {
+    @apply !border-transparent !bg-transparent;
+  }
+  .marker-cluster div {
+    @apply font-[inherit];
   }
 }

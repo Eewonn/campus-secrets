@@ -7,10 +7,10 @@ import { Flag, ThumbsUp, Smile, Heart, Laugh } from "lucide-react";
 import ReportDialog from "./ReportDialog";
 
 const REACTIONS: { type: ReactionType; icon: React.ReactNode; label: string }[] = [
-  { type: "upvote",    icon: <ThumbsUp className="w-3.5 h-3.5" />, label: "Relevo" },
-  { type: "relatable", icon: <Smile className="w-3.5 h-3.5" />,    label: "Relatable" },
-  { type: "heart",     icon: <Heart className="w-3.5 h-3.5" />,    label: "Heart" },
-  { type: "laugh",     icon: <Laugh className="w-3.5 h-3.5" />,    label: "Haha" },
+  { type: "upvote",    icon: <ThumbsUp className="w-3 h-3" />,  label: "Upvote" },
+  { type: "relatable", icon: <Smile className="w-3 h-3" />,     label: "Relatable" },
+  { type: "heart",     icon: <Heart className="w-3 h-3" />,     label: "Heart" },
+  { type: "laugh",     icon: <Laugh className="w-3 h-3" />,     label: "Haha" },
 ];
 
 interface Props {
@@ -48,12 +48,22 @@ export default function SecretCard({ secret, sessionToken }: Props) {
 
   return (
     <>
-      <div className="bg-white dark:bg-zinc-900 rounded-2xl p-4 shadow-sm border border-zinc-100 dark:border-zinc-800">
-        <p className="text-sm leading-relaxed text-zinc-800 dark:text-zinc-100 whitespace-pre-wrap break-words">
+      <div className="bg-[#18181d] rounded-2xl px-4 pt-3.5 pb-3 border border-white/6">
+        {/* Meta row */}
+        <div className="flex items-center justify-between mb-2.5">
+          <span className="text-[10px] font-bold tracking-widest text-white/25 uppercase">
+            Anonymous
+          </span>
+          <span className="text-[10px] text-white/20">{timeAgo}</span>
+        </div>
+
+        {/* Content */}
+        <p className="text-sm leading-relaxed text-white/85 whitespace-pre-wrap break-words">
           {secret.content}
         </p>
 
-        <div className="flex items-center justify-between mt-3">
+        {/* Reactions row */}
+        <div className="flex items-center justify-between mt-3.5">
           <div className="flex gap-1.5 flex-wrap">
             {REACTIONS.map(({ type, icon, label }) => {
               const count = counts[type] ?? 0;
@@ -64,29 +74,26 @@ export default function SecretCard({ secret, sessionToken }: Props) {
                   onClick={() => react(type)}
                   aria-label={label}
                   className={cn(
-                    "flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium transition-colors",
+                    "flex items-center gap-1 px-2 py-1 rounded-full text-[11px] font-medium transition-all",
                     active
-                      ? "bg-indigo-100 text-indigo-700 dark:bg-indigo-900 dark:text-indigo-300"
-                      : "bg-zinc-100 text-zinc-500 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-400"
+                      ? "bg-[#FF2D55]/15 text-[#FF2D55] border border-[#FF2D55]/25"
+                      : "bg-white/5 text-white/35 hover:bg-white/8 hover:text-white/55 border border-transparent"
                   )}
                 >
                   {icon}
-                  {count > 0 && <span>{count}</span>}
+                  {count > 0 && <span className="tabular-nums">{count}</span>}
                 </button>
               );
             })}
           </div>
 
-          <div className="flex items-center gap-2">
-            <span className="text-[11px] text-zinc-400">{timeAgo}</span>
-            <button
-              onClick={() => setReporting(true)}
-              aria-label="Report"
-              className="text-zinc-300 hover:text-red-400 transition-colors"
-            >
-              <Flag className="w-3.5 h-3.5" />
-            </button>
-          </div>
+          <button
+            onClick={() => setReporting(true)}
+            aria-label="Report"
+            className="text-white/15 hover:text-[#FF2D55] transition-colors ml-2"
+          >
+            <Flag className="w-3.5 h-3.5" />
+          </button>
         </div>
       </div>
 
